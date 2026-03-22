@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Proyecto Maven: define dependencias, compilación Java y plugin de Spring Boot -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Hereda versiones de dependencias y configuración por defecto de Spring Boot -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.3</version>
+        <relativePath/>
+    </parent>
+
+    <!-- Coordenadas del artefacto que genera este proyecto -->
+    <groupId>com.peliculas</groupId>
+    <artifactId>peliculas-microservice</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>peliculas-microservice</name>
+    <description>Microservicio de películas con Spring Boot</description>
+
+    <!-- Propiedades globales del build (versión del lenguaje Java) -->
+    <properties>
+        <java.version>17</java.version>
+    </properties>
+
+    <!-- Librerías necesarias en tiempo de compilación y ejecución -->
+    <dependencies>
+        <!-- REST: Tomcat embebido, Jackson JSON, Spring MVC -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- JUnit 5, Mockito, Spring Test: solo se usa al compilar/ejecutar tests -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- Plugins de Maven: empaquetado ejecutable (fat JAR) con java -jar -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
